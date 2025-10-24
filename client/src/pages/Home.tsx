@@ -157,6 +157,84 @@ export default function Home() {
     },
   ];
 
+  const lovePoems = [
+    {
+      title: "永恒的循环",
+      code: `while (universe.exists()) {
+  my.heart.beat(for: you);
+  my.love.grow();
+  
+  if (you.smile()) {
+    happiness.max();
+  }
+}`,
+      description: "只要宇宙存在，我的心就为你跳动"
+    },
+    {
+      title: "完美匹配",
+      code: `try {
+  life.find(you);
+  heart.connect(yours);
+  future.commit();
+} catch (Exception e) {
+  // 不可能发生
+  // 因为你就是我的异常处理
+}`,
+      description: "你是我生命中最完美的异常处理"
+    },
+    {
+      title: "承诺",
+      code: `const myPromise = new Promise((resolve) => {
+  resolve({
+    love: Infinity,
+    care: Number.MAX_VALUE,
+    loyalty: true,
+    forever: "always"
+  });
+});
+
+await myPromise; // 永远兑现`,
+      description: "这是一个永远不会被拒绝的承诺"
+    },
+    {
+      title: "唯一的真值",
+      code: `function isMyLove(person) {
+  return person === you; // 永远返回 true
+}
+
+if (isMyLove(you)) {
+  console.log("❤️ Forever and always");
+}`,
+      description: "在我的世界里，你是唯一的真值"
+    },
+    {
+      title: "递归的爱",
+      code: `function loveYou(depth = Infinity) {
+  console.log("I love you ❤️");
+  
+  if (depth > 0) {
+    loveYou(depth); // 无限递归
+  }
+}
+
+loveYou(); // Stack overflow with love`,
+      description: "我对你的爱会溢出整个调用栈"
+    },
+    {
+      title: "并发的心跳",
+      code: `async function ourLife() {
+  await Promise.all([
+    myHeart.beatWith(yourHeart),
+    myDreams.mergeWith(yourDreams),
+    myFuture.buildWith(yourFuture)
+  ]);
+  
+  return "Happily ever after";
+}`,
+      description: "让我们的心跳、梦想和未来并发执行"
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white overflow-hidden relative">
       {/* 代码雨背景 */}
@@ -247,7 +325,43 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Jokes Section - 新增 */}
+        {/* Love Poems Section - 新增代码情诗 */}
+        <section className="container py-20 px-4 bg-gradient-to-b from-transparent via-rose-950/20 to-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 code-font">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-400 to-red-400">
+              代码情诗
+            </span>
+          </h2>
+          <p className="text-center text-slate-400 mb-16 code-font">
+            {"// 用代码编织浪漫，用逻辑表达爱意 💕"}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            {lovePoems.map((poem, index) => (
+              <Card
+                key={index}
+                className="bg-gradient-to-br from-slate-900/90 to-rose-900/30 border-rose-500/30 p-6 hover:border-rose-400 transition-all duration-300 hover:shadow-lg hover:shadow-rose-500/20 group"
+              >
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="text-2xl">💝</span>
+                  <h3 className="text-lg font-bold text-rose-300">
+                    {poem.title}
+                  </h3>
+                </div>
+                <pre className="bg-slate-950/50 rounded-lg p-4 mb-4 overflow-x-auto border border-rose-500/20 group-hover:border-rose-400/40 transition-colors">
+                  <code className="text-rose-200 code-font text-xs md:text-sm">
+                    {poem.code}
+                  </code>
+                </pre>
+                <p className="text-slate-300 text-sm italic">
+                  {poem.description}
+                </p>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Jokes Section */}
         <section className="container py-20 px-4">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 code-font">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400">
@@ -276,7 +390,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Memes Section - 新增 */}
+        {/* Memes Section */}
         <section className="container py-20 px-4 bg-slate-900/30">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 code-font">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-red-400">
@@ -300,7 +414,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Classic Quotes Section - 新增 */}
+        {/* Classic Quotes Section */}
         <section className="container py-20 px-4">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 code-font">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
