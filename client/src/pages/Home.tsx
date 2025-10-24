@@ -155,6 +155,36 @@ export default function Home() {
       author: "Phil Karlton",
       translation: "计算机科学只有两件难事：缓存失效和命名。"
     },
+    {
+      quote: "Stay hungry, Stay foolish.",
+      author: "Steve Jobs",
+      translation: "求知若饥，虚心若愚。"
+    },
+    {
+      quote: "You build it, You run it.",
+      author: "Werner Vogels",
+      translation: "谁开发，谁运维。"
+    },
+    {
+      quote: "Go big or go home.",
+      author: "Meta",
+      translation: "要么全力以赴，要么回家睡觉。"
+    },
+    {
+      quote: "Done is better than perfect.",
+      author: "Meta",
+      translation: "完成胜于完美。"
+    },
+    {
+      quote: "Eating our own dog food.",
+      author: "Microsoft",
+      translation: "自己的产品自己用（狗粮文化）。"
+    },
+    {
+      quote: "Code is cheap, show me the talk.",
+      author: "Anonymous",
+      translation: "代码易写，需求难明。"
+    },
   ];
 
   const lovePoems = [
