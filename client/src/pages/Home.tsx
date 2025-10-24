@@ -73,6 +73,90 @@ export default function Home() {
     "Hello World 是编程世界的通用问候语",
   ];
 
+  const jokes = [
+    {
+      title: "程序员的数数方式",
+      content: "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F, 10...",
+      punchline: "十六进制才是真理！"
+    },
+    {
+      title: "为什么程序员总是分不清万圣节和圣诞节？",
+      content: "因为 Oct 31 == Dec 25",
+      punchline: "（八进制31 = 十进制25）"
+    },
+    {
+      title: "程序员的三大谎言",
+      content: "1. 这个bug我明天就修\n2. 代码我都写注释了\n3. 这次改动不会影响其他功能",
+      punchline: "你中了几条？😂"
+    },
+    {
+      title: "为什么程序员喜欢黑暗？",
+      content: "因为 light attracts bugs!",
+      punchline: "光会吸引虫子（Bug）！"
+    },
+    {
+      title: "程序员的人生哲学",
+      content: "人生就像一个死循环，除非你遇到了 break",
+      punchline: "或者... 遇到了 StackOverflow 💥"
+    },
+    {
+      title: "如何向程序员求婚？",
+      content: "while(alive) {\n  love(you);\n}",
+      punchline: "承诺一个永不结束的循环 ❤️"
+    },
+  ];
+
+  const memes = [
+    {
+      emoji: "☕",
+      text: "咖啡 → 代码",
+      description: "程序员的能量转换公式"
+    },
+    {
+      emoji: "🐛",
+      text: "It's not a bug",
+      description: "It's a feature!"
+    },
+    {
+      emoji: "📚",
+      text: "Stack Overflow",
+      description: "程序员的第二大脑"
+    },
+    {
+      emoji: "⌨️",
+      text: "Ctrl+C, Ctrl+V",
+      description: "生产力工具（误）"
+    },
+    {
+      emoji: "🔥",
+      text: "Works on my machine",
+      description: "经典甩锅名言"
+    },
+    {
+      emoji: "💤",
+      text: "Sleep is for the weak",
+      description: "Deadline前的程序员"
+    },
+  ];
+
+  const classicQuotes = [
+    {
+      quote: "Talk is cheap. Show me the code.",
+      author: "Linus Torvalds",
+      translation: "废话少说，放码过来！"
+    },
+    {
+      quote: "Code never lies, comments sometimes do.",
+      author: "Ron Jeffries",
+      translation: "代码不会说谎，注释有时会。"
+    },
+    {
+      quote: "There are only two hard things in Computer Science: cache invalidation and naming things.",
+      author: "Phil Karlton",
+      translation: "计算机科学只有两件难事：缓存失效和命名。"
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white overflow-hidden relative">
       {/* 代码雨背景 */}
@@ -158,6 +242,85 @@ export default function Home() {
                   {feature.title}
                 </h3>
                 <p className="text-slate-300">{feature.description}</p>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Jokes Section - 新增 */}
+        <section className="container py-20 px-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 code-font">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400">
+              程序员专属笑话
+            </span>
+          </h2>
+          <p className="text-center text-slate-400 mb-16 code-font">
+            // 只有程序员才懂的幽默
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            {jokes.map((joke, index) => (
+              <Card
+                key={index}
+                className="bg-gradient-to-br from-slate-900/90 to-purple-900/30 border-purple-500/30 p-6 hover:border-purple-400 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
+              >
+                <h3 className="text-lg font-bold mb-3 text-yellow-300">
+                  {joke.title}
+                </h3>
+                <pre className="text-slate-200 mb-3 whitespace-pre-wrap code-font text-sm">
+                  {joke.content}
+                </pre>
+                <p className="text-purple-300 italic text-sm">{joke.punchline}</p>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Memes Section - 新增 */}
+        <section className="container py-20 px-4 bg-slate-900/30">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 code-font">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-red-400">
+              程序员梗图
+            </span>
+          </h2>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
+            {memes.map((meme, index) => (
+              <Card
+                key={index}
+                className="bg-slate-900/70 border-pink-500/30 p-4 hover:border-pink-400 transition-all duration-300 hover:scale-105 text-center"
+              >
+                <div className="text-4xl mb-2">{meme.emoji}</div>
+                <div className="text-sm font-bold text-pink-300 mb-1 code-font">
+                  {meme.text}
+                </div>
+                <div className="text-xs text-slate-400">{meme.description}</div>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Classic Quotes Section - 新增 */}
+        <section className="container py-20 px-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 code-font">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
+              大师名言
+            </span>
+          </h2>
+
+          <div className="space-y-6 max-w-4xl mx-auto">
+            {classicQuotes.map((item, index) => (
+              <Card
+                key={index}
+                className="bg-gradient-to-r from-slate-900/80 to-emerald-900/20 border-emerald-500/30 p-8 hover:border-emerald-400 transition-all duration-300"
+              >
+                <blockquote className="text-xl md:text-2xl text-emerald-100 mb-4 italic">
+                  "{item.quote}"
+                </blockquote>
+                <p className="text-emerald-400 font-semibold mb-2">
+                  — {item.author}
+                </p>
+                <p className="text-slate-400 text-sm">{item.translation}</p>
               </Card>
             ))}
           </div>
